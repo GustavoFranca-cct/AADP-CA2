@@ -1,6 +1,9 @@
 package com.leafbug.view;
 
+import com.leafbug.model.Employee;
 import com.leafbug.model.MenuOption;
+
+import java.util.List;
 import java.util.Scanner;
 
 public class Terminal {
@@ -10,8 +13,12 @@ public class Terminal {
         System.out.println(message);
     }
 
-    public void showEmployeeDetails(String details) {
-        System.out.println(details);
+    public void showEmployees(List<Employee> employees, int limit) {
+        int count = Math.min(limit, employees.size());
+        System.out.println("\nFirst " + count + " sorted employees:");
+        for (int i = 0; i < count; i++) {
+            System.out.println((i + 1) + ". " + employees.get(i).name());
+        }
     }
 
     public String promptFilename() {

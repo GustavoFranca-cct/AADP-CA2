@@ -17,24 +17,23 @@ public class FileHandler {
 
         List<Employee> employees = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line ;
+            String line = reader.readLine();
             //skip header row
-
             while ((line = reader.readLine()) != null) {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
                 String[] parts = line.split(",");
-                if (parts.length >= 10) {
+                if (parts.length >= 9) {
                     String name = (parts[0].trim() + " " + parts[1].trim()).trim();
-                    String gender = parts[3].trim();
-                    String email = parts[4].trim();
-                    Float salary = Float.parseFloat(parts[5].trim());
-                    String department = parts[6].trim();
-                    String Position = parts[7].trim();
-                    String managerType = parts[8].trim();
-                    String company = parts[9].trim();
-                    employees.add(new Employee(name, gender, email, salary, department, Position, managerType, company));
+                    String gender = parts[2].trim();
+                    String email = parts[3].trim();
+                    Float salary = Float.parseFloat(parts[4].trim());
+                    String department = parts[5].trim();
+                    String Position = parts[6].trim();
+                    String JobTitle = parts[7].trim();
+                    String company = parts[8].trim();
+                    employees.add(new Employee(name, gender, email, salary, department, Position, JobTitle, company));
                 }
             }
         }

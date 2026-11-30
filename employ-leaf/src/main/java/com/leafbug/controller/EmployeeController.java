@@ -9,9 +9,11 @@ import java.util.List;
 
 public class EmployeeController {
 
+    private static final int DISPLAY_LIMIT = 20;
     private final FileHandler fileHandler;
     private final Terminal view;
     private List<Employee> employees = new ArrayList<>();
+    private boolean isSorted = false;
 
 
     public EmployeeController(FileHandler fileHandler, Terminal view) {
@@ -50,7 +52,7 @@ public class EmployeeController {
 
             switch (option) {
                 //TODO: Implement the SORT case here
-                //case SORT ..
+                case SORT -> handleSort();
                 // case SEARCH ..
                 //case ADD_RECORDS ...
                 //case CREATE_BINARY_TREE ...
@@ -69,13 +71,24 @@ public class EmployeeController {
             return;
         }
 
-// Stringbuild to easily append data of different data types like strings, integers, characters,
-//  and booleans by making it easy for dynamic string manipulation
+        // Stringbuild to easily append data of different data types like strings, integers, characters,
+        //  and booleans by making it easy for dynamic string manipulation
         StringBuilder details = new StringBuilder();
         for (Employee employee : employees) {
             details.append(employee).append("\n");
         }
-        view.showEmployeeDetails(details.toString());
+        view.showEmployees(employees, employees.size());
+    }
+    private void handleSort() {
+        // Measure the time taken to sort the employees
+        long start = System.nanoTime();
+        employees = EmployeeAlgorithms.mergeSort(employees);
+        isSorted = true;
+        view.showEmployees(employees, DISPLAY_LIMIT);
+
+        // Calculate elapsed time in milliseconds
+        double elapsedMs = (System.nanoTime() - start) / 1_000_000.0;
+        view.showMessage(String.format("Sorting completed in %.2f milliseconds.", elapsedMs));
     }
 
 }
