@@ -1,0 +1,81 @@
+package com.leafbug.controller;
+
+import com.leafbug.model.*;
+import com.leafbug.view.Terminal;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class EmployeeController {
+
+    private final FileHandler fileHandler;
+    private final Terminal view;
+    private List<Employee> employees = new ArrayList<>();
+
+
+    public EmployeeController(FileHandler fileHandler, Terminal view) {
+        this.fileHandler = fileHandler;
+        this.view = view;
+    }
+
+    public void start() {
+        loadFile();
+        runMenuLoop();
+    }
+
+    private void loadFile() {
+        while (true) {
+            String filename = view.promptFilename();
+            try {
+                employees = fileHandler.readEmployees(filename);
+                view.showMessage("File read success (" + employees.size() + " records loaded)");
+                return;
+            } catch (IOException e) {
+                view.showMessage("cannot read file: " + filename + ". Try again.");
+            }
+        }
+    }
+
+
+    private void runMenuLoop() {
+        while (true) {
+            MenuOption option = view.promptMenuOption();
+            if (option == null) {
+                view.showMessage("Invalid option. Please try again.");
+                continue;
+            }
+
+            view.showMessage("\n" + option.getLabel() + " selected");
+
+            switch (option) {
+                //TODO: Implement the SORT case here
+                //case SORT ..
+                // case SEARCH ..
+                //case ADD_RECORDS ...
+                //case CREATE_BINARY_TREE ...
+                case SHOW_EMPLOYEES -> handleShowEmployees();
+                case EXIT -> {
+                    view.showMessage("Goodbye.");
+                    return;
+                }
+            }
+        }
+    }
+
+    public void handleShowEmployees() {
+        if (employees.isEmpty()) {
+            view.showMessage("No employees to display.");
+            return;
+        }
+
+// Stringbuild to easily append data of different data types like strings, integers, characters,
+//  and booleans by making it easy for dynamic string manipulation
+        StringBuilder details = new StringBuilder();
+        for (Employee employee : employees) {
+            details.append(employee).append("\n");
+        }
+        view.showEmployeeDetails(details.toString());
+    }
+
+}
