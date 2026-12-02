@@ -48,4 +48,16 @@ public class Terminal {
             return -1;
         }
     }
+    //display the binary tree in a level-order
+    public void showBinaryTree(List<List<Employee>> levels, int height, int nodeCount) {
+        System.out.println("\nDepartment Store Employee Hierarchy (Level-Order Traversal):");
+        for (int i = 0; i < levels.size(); i++) {
+            System.out.println("Level " + i + ":");
+            for (Employee emp : levels.get(i)) {
+                System.out.println("  - " + emp);
+            }
+        }
+        System.out.println("\nTree Height: " + height);
+        System.out.println("Total Node Count: " + nodeCount);
+    }
 }

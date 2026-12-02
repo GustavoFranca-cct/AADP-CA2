@@ -10,6 +10,8 @@ import java.util.List;
 public class EmployeeController {
 
     private static final int DISPLAY_LIMIT = 20;
+    private static final int MIN_TREE_RECORDS = 20;
+
     private final FileHandler fileHandler;
     private final Terminal view;
     private List<Employee> employees = new ArrayList<>();
@@ -55,7 +57,7 @@ public class EmployeeController {
                 case SORT -> handleSort();
                 // case SEARCH ..
                 //case ADD_RECORDS ...
-                //case CREATE_BINARY_TREE ...
+                case CREATE_BINARY_TREE -> handleCreateBinaryTree();
                 case SHOW_EMPLOYEES -> handleShowEmployees();
                 case EXIT -> {
                     view.showMessage("Goodbye.");
@@ -89,6 +91,18 @@ public class EmployeeController {
         // Calculate elapsed time in milliseconds
         double elapsedMs = (System.nanoTime() - start) / 1_000_000.0;
         view.showMessage(String.format("Sorting completed in %.2f milliseconds.", elapsedMs));
+    }
+
+    private void handleCreateBinaryTree() {
+        if (employees.size() < MIN_TREE_RECORDS) {
+            view.showMessage("At least " + MIN_TREE_RECORDS + " employee records are required to build the tree.");
+            return;
+        }
+        EmployeeBinaryTree tree = new EmployeeBinaryTree();
+        for (Employee employee : employees) {
+            tree.insertLevelOrder(employee);
+        }
+        view.showBinaryTree(tree.getLevelOrderByLevels(), tree.getHeight(), tree.getNodeCount());
     }
 
 }
