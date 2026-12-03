@@ -88,19 +88,19 @@ public class Terminal {
         }
     }
 
-    public JobTitle promptJobTitle() {
-        JobTitle[] titles = JobTitle.values();
+    public ManagerType promptManagerType() {
+        ManagerType[] types = ManagerType.values();
         while (true) {
-            System.out.println("\nSelect Job Title:");
-            for (int i = 0; i < titles.length; i++) {
-                System.out.println((i + 1) + ". " + titles[i].getDisplayName());
+            System.out.println("\nSelect Manager Type:");
+            for (int i = 0; i < types.length; i++) {
+                System.out.println((i + 1) + ". " + types[i].getDisplayName());
             }
-            System.out.print("Choice (1-" + titles.length + "): ");
-            JobTitle selected = JobTitle.fromNumber(readInt());
+            System.out.print("Choice (1-" + types.length + "): ");
+            ManagerType selected = ManagerType.fromNumber(readInt());
             if (selected != null) {
                 return selected;
             }
-            System.out.println("Invalid job title. Please try again.");
+            System.out.println("Invalid manager type. Please try again.");
         }
     }
 

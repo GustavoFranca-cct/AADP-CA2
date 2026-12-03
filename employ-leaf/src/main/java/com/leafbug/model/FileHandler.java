@@ -30,10 +30,10 @@ public class FileHandler {
                     String email = parts[3].trim();
                     Float salary = Float.parseFloat(parts[4].trim());
                     String department = parts[5].trim();
-                    String Position = parts[6].trim();
-                    String JobTitle = parts[7].trim();
+                    String position = parts[6].trim();
+                    String managerType = parts[7].trim();
                     String company = parts[8].trim();
-                    employees.add(new Employee(name, gender, email, salary, department, Position, JobTitle, company));
+                    employees.add(new Employee(name, gender, email, salary, department, position, managerType, company));
                 }
             }
         }

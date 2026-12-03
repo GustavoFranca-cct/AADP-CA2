@@ -123,11 +123,11 @@ public class EmployeeController {
         Float salary = view.promptEmployeeSalary();
         String company = view.promptCompany();
         String position = view.promptPosition();
-        JobTitle jobTitle = view.promptJobTitle();
+        ManagerType managerType = view.promptManagerType();
         Department department = view.promptDepartment();
 
 
-        Employee newEmployee = new Employee(name, gender, email, salary, department.getDisplayName(), position, jobTitle.getDisplayName(), company);
+        Employee newEmployee = new Employee(name, gender, email, salary, department.getDisplayName(), position, managerType.getDisplayName(), company);
         employees.add(newEmployee);
         addedEmployees.add(newEmployee);
         isSorted = false;
