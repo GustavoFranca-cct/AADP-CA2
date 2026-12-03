@@ -16,6 +16,8 @@ public class EmployeeController {
     private final Terminal view;
     private List<Employee> employees = new ArrayList<>();
     private boolean isSorted = false;
+    private final List<Employee> addedEmployees = new ArrayList<>();
+
 
 
     public EmployeeController(FileHandler fileHandler, Terminal view) {
@@ -53,10 +55,9 @@ public class EmployeeController {
             view.showMessage("\n" + option.getLabel() + " selected");
 
             switch (option) {
-                //TODO: Implement the SORT case here
                 case SORT -> handleSort();
-                // case SEARCH ..
-                //case ADD_RECORDS ...
+                case SEARCH -> handleSearch();
+                case ADD_RECORDS -> handleAddRecord();
                 case CREATE_BINARY_TREE -> handleCreateBinaryTree();
                 case SHOW_EMPLOYEES -> handleShowEmployees();
                 case EXIT -> {
@@ -103,6 +104,36 @@ public class EmployeeController {
             tree.insertLevelOrder(employee);
         }
         view.showBinaryTree(tree.getLevelOrderByLevels(), tree.getHeight(), tree.getNodeCount());
+    }
+
+    private void handleSearch() {
+        if (!isSorted) {
+            employees = EmployeeAlgorithms.mergeSort(employees);
+            isSorted = true;
+        }
+        String query = view.promptSearchName();
+        List<Employee> matches = EmployeeAlgorithms.searchByName(employees, query);
+        view.showSearchResults(matches, query);
+    }
+
+    private void handleAddRecord() {
+        String name = view.promptEmployeeName();
+        String gender = view.promptEmployeeGender();
+        String email = view.promptEmployeeEmail();
+        Float salary = view.promptEmployeeSalary();
+        String company = view.promptCompany();
+        String position = view.promptPosition();
+        JobTitle jobTitle = view.promptJobTitle();
+        Department department = view.promptDepartment();
+
+
+        Employee newEmployee = new Employee(name, gender, email, salary, department.getDisplayName(), position, jobTitle.getDisplayName(), company);
+        employees.add(newEmployee);
+        addedEmployees.add(newEmployee);
+        isSorted = false;
+
+        view.showMessage("Record added successfully.");
+        view.showAddedEmployees(addedEmployees);
     }
 
 }

@@ -39,4 +39,49 @@ public class EmployeeAlgorithms {
         }
         return result;
     }
+
+    // Recursive Binary Search on a sorted list
+    public static Employee binarySearch(List<Employee> sortedList, String targetName) {
+        return binarySearchHelper(sortedList, targetName.trim(), 0, sortedList.size() - 1);
+    }
+
+    public static List<Employee> searchByName(List<Employee> sortedList, String query) {
+        String target = query.trim();
+        if (target.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        if (target.contains(" ")) {
+            Employee exactMatch = binarySearch(sortedList, target);
+            return exactMatch == null ? new ArrayList<>() : List.of(exactMatch);
+        }
+
+        List<Employee> matches = new ArrayList<>();
+        for (Employee employee : sortedList) {
+            for (String namePart : employee.name().trim().split("\\s+")) {
+                if (namePart.equalsIgnoreCase(target)) {
+                    matches.add(employee);
+                    break;
+                }
+            }
+        }
+        return matches;
+    }
+
+    private static Employee binarySearchHelper(List<Employee> list, String target, int low, int high) {
+        if (low > high) {
+            return null;
+        }
+
+        int mid = low + (high - low) / 2;
+        int cmp = list.get(mid).name().compareToIgnoreCase(target);
+
+        if (cmp == 0) {
+            return list.get(mid);
+        } else if (cmp < 0) {
+            return binarySearchHelper(list, target, mid + 1, high);
+        } else {
+            return binarySearchHelper(list, target, low, mid - 1);
+        }
+    }
 }

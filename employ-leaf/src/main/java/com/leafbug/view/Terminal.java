@@ -1,7 +1,6 @@
 package com.leafbug.view;
 
-import com.leafbug.model.Employee;
-import com.leafbug.model.MenuOption;
+import com.leafbug.model.*;
 
 import java.util.List;
 import java.util.Scanner;
@@ -59,5 +58,130 @@ public class Terminal {
         }
         System.out.println("\nTree Height: " + height);
         System.out.println("Total Node Count: " + nodeCount);
+    }
+
+
+    public String promptSearchName() {
+        System.out.print("Enter first name, last name, or full name to search: ");
+        return scanner.nextLine().trim();
+    }
+
+    public void showSearchResults(List<Employee> employees, String query) {
+        if (employees.isEmpty()) {
+            System.out.println("Employee not found: " + query);
+        } else {
+            System.out.println("Found " + employees.size() + " matching employee(s):");
+            for (Employee employee : employees) {
+                System.out.println(employee);
+            }
+        }
+    }
+
+    public String promptEmployeeName() {
+        while (true) {
+            System.out.print("Enter employee full name: ");
+            String name = scanner.nextLine().trim();
+            if (!name.isEmpty()) {
+                return name;
+            }
+            System.out.println("Name cannot be empty. Please try again.");
+        }
+    }
+
+    public JobTitle promptJobTitle() {
+        JobTitle[] titles = JobTitle.values();
+        while (true) {
+            System.out.println("\nSelect Job Title:");
+            for (int i = 0; i < titles.length; i++) {
+                System.out.println((i + 1) + ". " + titles[i].getDisplayName());
+            }
+            System.out.print("Choice (1-" + titles.length + "): ");
+            JobTitle selected = JobTitle.fromNumber(readInt());
+            if (selected != null) {
+                return selected;
+            }
+            System.out.println("Invalid job title. Please try again.");
+        }
+    }
+
+    public Department promptDepartment() {
+        Department[] departments = Department.values();
+        while (true) {
+            System.out.println("\nSelect Department:");
+            for (int i = 0; i < departments.length; i++) {
+                System.out.println((i + 1) + ". " + departments[i].getDisplayName());
+            }
+            System.out.print("Choice (1-" + departments.length + "): ");
+            Department selected = Department.fromNumber(readInt());
+            if (selected != null) {
+                return selected;
+            }
+            System.out.println("Invalid department. Please try again.");
+        }
+    }
+
+    public String promptEmployeeGender() {
+        while (true) {
+            System.out.print("Enter employee gender (M/F): ");
+            String gender = scanner.nextLine().trim().toUpperCase();
+            if (gender.equals("M") || gender.equals("F")) {
+                return gender;
+            }
+            System.out.println("Invalid gender. Please enter 'M' or 'F'.");
+        }
+    }
+
+    public String promptEmployeeEmail() {
+        while (true) {
+            System.out.print("Enter employee email: ");
+            String email = scanner.nextLine().trim();
+            if (!email.isEmpty() && email.contains("@")) {
+                return email;
+            }
+            System.out.println("Invalid email. Please try again.");
+        }
+    }
+
+    public Float promptEmployeeSalary() {
+        while (true) {
+            System.out.print("Enter employee salary: ");
+            try {
+                float salary = Float.parseFloat(scanner.nextLine().trim());
+                if (salary >= 0) {
+                    return salary;
+                }
+            } catch (NumberFormatException e) {
+                // Ignore and continue
+            }
+            System.out.println("Invalid salary. Please enter a valid number.");
+        }
+    }
+
+    public String promptCompany() {
+        while (true) {
+            System.out.print("Enter employee company: ");
+            String company = scanner.nextLine().trim();
+            if (!company.isEmpty()) {
+                return company;
+            }
+            System.out.println("Company cannot be empty. Please try again.");
+        }
+    }
+
+    public String promptPosition() {
+        while (true) {
+            System.out.print("Enter employee position: ");
+            String position = scanner.nextLine().trim();
+            if (!position.isEmpty()) {
+                return position;
+            }
+            System.out.println("Position cannot be empty. Please try again.");
+        }
+    }
+    public void showAddedEmployees(List<Employee> addedEmployees) {
+        System.out.println("\nNewly added records (" + addedEmployees.size() + "):");
+        for (int i = 0; i < addedEmployees.size(); i++) {
+            System.out.println((i + 1) + ". " + addedEmployees.get(i));
+        }
     }
 }
